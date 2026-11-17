@@ -13,6 +13,7 @@ import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 @Component
 public class JwtUtils {
@@ -51,9 +52,9 @@ public class JwtUtils {
                 .compact();
     }
 
-    public boolean validateToken(String token, UserDetails userDetails) {
-        final String username = extractUsername(token);
-        return username.equals(userDetails.getUsername()) && !isExpired(token);
+    public boolean validateToken(String token) {
+        final Claims claims = parseToken(token);
+        return Objects.nonNull(claims) && !isExpired(token);
     }
     public String extractUsername(String token) {
         return parseToken(token).getSubject();

@@ -7,13 +7,14 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 public class UserInfo implements UserDetails {
     private static final long serialVersionUID = 1L;
 
-    private String password;
+    private final String password;
 
     private final String username;
     private final Set<GrantedAuthority> authorities;
@@ -23,6 +24,14 @@ public class UserInfo implements UserDetails {
         this.password = password;
         this.authorities = authorities.stream()
                 .map(role -> new SimpleGrantedAuthority(role.getRoleName().toString()))
+                .collect(Collectors.toSet());
+    }
+
+    public UserInfo(String username,String password, List<String> authorities) {
+        this.username = username;
+        this.password = password;
+        this.authorities = authorities.stream()
+                .map(SimpleGrantedAuthority::new)
                 .collect(Collectors.toSet());
     }
 
